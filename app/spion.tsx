@@ -3,6 +3,7 @@ import { Animated, Easing, Pressable, StyleSheet, Text, TextInput, View } from '
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
 import { Button, Screen, Title, ui } from '../components/ui';
+import { SettingsGear } from '../components/GameSettings';
 import { PLAYER_COLORS } from '../lib/colors';
 import { useSettings } from '../lib/settings';
 import { SPION_WORDS, SpionWord } from '../lib/spionWords';
@@ -26,6 +27,7 @@ export default function Spion() {
   const [revealed, setRevealed] = useState(false);
   const lastWord = useRef<string | null>(null);
   const flip = useRef(new Animated.Value(1)).current;
+  const gear = <SettingsGear game="spion" />;
 
   useEffect(() => {
     AsyncStorage.getItem(STORAGE_KEY)
@@ -93,7 +95,7 @@ export default function Spion() {
   // ---------- Namen eintragen ----------
   if (phase === 'setup' || !round) {
     return (
-      <Screen>
+      <Screen headerRight={gear}>
         <Title>Spion</Title>
         <Text style={styles.text}>
           Alle bekommen dasselbe geheime Wort – nur eine Person nicht: der Spion. Reihum beschreibt
@@ -136,7 +138,7 @@ export default function Spion() {
           disabled={names.length < MIN_PLAYERS}
         />
         <Text style={styles.small}>
-          Hilfswort für den Spion: {settings.spionHinweis ? 'an' : 'aus'} (änderbar in den Einstellungen)
+          Hilfswort für den Spion: {settings.spionHinweis ? 'an' : 'aus'} (änderbar über ⚙️ oben rechts)
         </Text>
       </Screen>
     );
@@ -146,7 +148,7 @@ export default function Spion() {
   if (phase === 'pass') {
     const isSpy = current === round.spy;
     return (
-      <Screen scroll={false} contentStyle={{ justifyContent: 'center' }}>
+      <Screen headerRight={gear} scroll={false} contentStyle={{ justifyContent: 'center' }}>
         <Text style={styles.progress}>
           Spieler {current + 1} von {names.length}
         </Text>
@@ -192,7 +194,7 @@ export default function Spion() {
 
   // ---------- Runde läuft / Auflösung ----------
   return (
-    <Screen scroll={false} contentStyle={{ justifyContent: 'center' }}>
+    <Screen headerRight={gear} scroll={false} contentStyle={{ justifyContent: 'center' }}>
       {phase === 'ready' ? (
         <>
           <Text style={styles.cardIcon}>🗣️</Text>

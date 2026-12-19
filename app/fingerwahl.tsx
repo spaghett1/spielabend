@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { FingerwahlOriginal } from '../components/FingerwahlOriginal';
 import { FingerwahlNacheinander } from '../components/FingerwahlNacheinander';
 import { useSettings } from '../lib/settings';
+import { SettingsGear } from '../components/GameSettings';
 
 type Mode = 'original' | 'nacheinander';
 
@@ -15,9 +16,12 @@ export default function Fingerwahl() {
 
   const header = (
     <View>
-      <Pressable onPress={() => router.back()} hitSlop={12} style={styles.back}>
-        <Text style={styles.backText}>‹ Zurück</Text>
-      </Pressable>
+      <View style={styles.topBar}>
+        <Pressable onPress={() => router.back()} hitSlop={12} style={styles.back}>
+          <Text style={styles.backText}>‹ Zurück</Text>
+        </Pressable>
+        <SettingsGear game="fingerwahl" />
+      </View>
       {settings.fingerwahlNacheinander && (
         <View style={styles.segment}>
           <SegmentButton label="Original" active={mode === 'original'} onPress={() => setChosenMode('original')} />
@@ -47,7 +51,8 @@ function SegmentButton({ label, active, onPress }: { label: string; active: bool
 }
 
 const styles = StyleSheet.create({
-  back: { alignSelf: 'flex-start', paddingHorizontal: 20, paddingVertical: 8 },
+  topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  back: { paddingHorizontal: 20, paddingVertical: 8 },
   backText: { color: '#fff', fontSize: 18 },
   segment: {
     flexDirection: 'row',

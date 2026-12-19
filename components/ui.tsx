@@ -9,14 +9,20 @@ export function Screen({
   children,
   scroll = true,
   contentStyle,
+  headerRight,
 }: {
   children: ReactNode;
   scroll?: boolean;
   contentStyle?: ViewStyle;
+  // z. B. <SettingsGear game="..." /> für Spiele mit Einstellungen
+  headerRight?: ReactNode;
 }) {
   return (
     <SafeAreaView style={styles.screen}>
-      <BackButton />
+      <View style={styles.topBar}>
+        <BackButton />
+        {headerRight}
+      </View>
       {scroll ? (
         <ScrollView
           contentContainerStyle={[styles.content, contentStyle]}
@@ -130,7 +136,8 @@ export const ui = StyleSheet.create({
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#111111' },
-  back: { alignSelf: 'flex-start', paddingHorizontal: 20, paddingVertical: 8 },
+  topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  back: { paddingHorizontal: 20, paddingVertical: 8 },
   backText: { color: '#fff', fontSize: 18 },
   content: { padding: 20, gap: 16, paddingBottom: 60 },
   title: { color: '#fff', fontSize: 34, fontWeight: '800' },
