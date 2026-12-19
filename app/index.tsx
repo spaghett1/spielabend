@@ -18,6 +18,34 @@ const GAMES = [
     emoji: '🎡',
     color: '#4D9DE0',
   },
+  {
+    href: '/spion',
+    title: 'Spion',
+    description: 'Alle kennen das Wort – bis auf einen. Wer ist der Spion?',
+    emoji: '🕵️',
+    color: '#B388EB',
+  },
+  {
+    href: '/muenzwurf',
+    title: 'Münzwurf',
+    description: 'Kopf oder Zahl?',
+    emoji: '🪙',
+    color: '#FFC857',
+  },
+  {
+    href: '/wuerfel',
+    title: 'Würfel',
+    description: 'Beliebig viele Würfel, W4 bis W100 oder frei.',
+    emoji: '🎲',
+    color: '#3DDC97',
+  },
+  {
+    href: '/zufallszahl',
+    title: 'Zufallszahl',
+    description: 'Eine Zahl zwischen von und bis auslosen.',
+    emoji: '🔢',
+    color: '#FF8C42',
+  },
 ] as const;
 
 export default function Home() {

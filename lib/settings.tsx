@@ -5,10 +5,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 export type Settings = {
   // Schaltet bei der Fingerwahl den Nacheinander-Modus frei (Standard bleibt das Original).
   fingerwahlNacheinander: boolean;
+  // Spion: Der Spion bekommt ein Hilfswort (Standard: aus = bekommt nichts).
+  spionHinweis: boolean;
 };
 
 const DEFAULTS: Settings = {
   fingerwahlNacheinander: false,
+  spionHinweis: false,
 };
 
 const STORAGE_KEY = 'settings-v1';

@@ -29,6 +29,21 @@ export default function Einstellungen() {
             onValueChange={(v) => updateSettings({ fingerwahlNacheinander: v })}
           />
         </View>
+
+        <Text style={styles.section}>Spion</Text>
+        <View style={styles.row}>
+          <View style={styles.rowText}>
+            <Text style={styles.rowTitle}>Hilfswort für den Spion</Text>
+            <Text style={styles.rowDesc}>
+              Der Spion sieht ein Hilfswort, das grob in die Richtung des gesuchten Worts zeigt.
+              Aus: Der Spion bekommt gar nichts.
+            </Text>
+          </View>
+          <Switch
+            value={settings.spionHinweis}
+            onValueChange={(v) => updateSettings({ spionHinweis: v })}
+          />
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
