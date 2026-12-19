@@ -1,0 +1,14 @@
+{
+  "name": "Spielabend",
+  "short_name": "Spielabend",
+  "start_url": "/spielabend/",
+  "scope": "/spielabend/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    { "src": "/spielabend/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/spielabend/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
